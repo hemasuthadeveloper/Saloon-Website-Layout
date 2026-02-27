@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Salon Booking</title>
+  <!-- icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#5a2732;
+    color:#fff;
+}
+
+       /* STICKY NAVBAR */
+.navbar{
+    /* position: sticky; */
+    top: 0;
+    width: 100%;
+    background: #5a2732;
+    padding: 18px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.nav-container{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img{
+    width: 35px;
+}
+
+.logo span{
+    color: #ff3f7f;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* Nav Links */
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin-left: 200px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 20px;
+    position: relative;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    color: #ff3f7f;
+}
+
+.nav-links .active::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #ff3f7f;
+    bottom: -6px;
+    left: 0;
+}
+
+/* Login Button */
+.login-btn{
+    background: #ff3f7f;
+    padding: 20px 65px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover{
+    background: #e22e6f;
+}
+/* PROFILE IMAGE */
+.profile img {
+  width: 70px;
+  height: 70px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+/* ===== MAIN ===== */
+.container{
+    padding:40px 60px;
+}
+
+.booking-wrapper{
+    display:flex;
+    /* justify-content:space-between; */
+}
+
+/* LEFT FORM */
+.booking-left{
+    width:300px;
+}
+
+.booking-group{
+    margin-bottom:40px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+}
+
+.input-box{
+    width:100%;
+    padding:12px;
+    border-radius:6px;
+    border:none;
+    background:#e5e5e5;
+    color:#333;
+    cursor:pointer;
+}
+
+/* DROPDOWN */
+.dropdown, .time-list{
+    background:white;
+    color:black;
+    border-radius:6px;
+    margin-top:5px;
+    display:none;
+}
+
+.dropdown div, .time-list div{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    cursor:pointer;
+}
+
+.dropdown div:hover,
+.time-list div:hover{
+    background:#f2f2f2;
+}
+
+/* DATE */
+.date-picker{
+    display:none;
+    margin-top:5px;
+}
+
+input[type="date"]{
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:none;
+}
+
+/* RIGHT SIDE */
+.booking-right{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    height:420px;
+}
+
+.edit-btn{
+    border:1px solid #ff3b7a;
+    color:white;
+    background:transparent;
+    padding:6px 24px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:18px;
+    margin-left: 400px;
+}
+.edit-btn:hover{
+    background-color:  #e22e6f;
+}
+
+/* ===== PAYMENT SECTION (NEW) ===== */
+
+.payment-section{
+    margin-top:80px;
+}
+
+.time-title{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.time-box{
+    width:350px;
+    background:#d9d9d9;
+    color:black;
+    padding:15px;
+    border-radius:12px;
+    font-weight:600;
+    box-shadow:0 6px 0 #7b4de6;
+}
+
+.total-row{
+    display:flex;
+    /* justify-content:space-between; */
+    align-items:center;
+    margin-top:80px;
+}
+
+.total-text{
+    font-size:28px;
+    font-weight:600;
+}
+
+.total-price{
+    font-size:24px;
+    font-weight:600;
+    margin-left: 640px;
+}
+
+.payment-btn{
+    display:block;
+    margin:40px auto 0;
+    width:420px;
+    padding:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff3b7a;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    margin-left: 200px;
+}
+
+.payment-btn:hover{
+    opacity:.9;
+}
+a {
+    text-decoration: none;
+}
+/* ====================================== */
+/* 1200px - Large Laptop */
+/* ====================================== */
+@media (max-width:1200px){
+
+.nav-links{
+    margin-left:0;
+    gap:30px;
+}
+
+.booking-wrapper{
+    gap:40px;
+}
+
+.edit-btn{
+    margin-left:0;
+}
+
+}
+
+
+/* ====================================== */
+/* 992px - Tablet */
+/* ====================================== */
+@media (max-width:992px){
+
+.nav-container{
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.nav-links{
+    margin-left:0;
+    gap:25px;
+}
+
+/* Booking layout stacked */
+.booking-wrapper{
+    flex-direction:column;
+    gap:40px;
+}
+
+.booking-right{
+    flex-direction:row;
+    justify-content:space-between;
+    height:auto;
+}
+
+.edit-btn{
+    margin-left:0;
+    width:100%;
+}
+
+/* Payment */
+.time-box{
+    width:100%;
+}
+
+.payment-btn{
+    width:100%;
+    margin:40px 0 0;
+}
+
+}
+
+
+/* ====================================== */
+/* 768px - Mobile */
+/* ====================================== */
+@media (max-width:768px){
+
+/* Navbar */
+.nav-container{
+    flex-direction:column;
+    text-align:center;
+}
+
+.nav-links{
+    flex-direction:column;
+    gap:15px;
+    margin-left:0;
+}
+
+.profile img{
+    width:50px;
+    height:50px;
+}
+
+/* Container */
+.container{
+    padding:30px 20px;
+}
+
+/* Booking */
+.booking-left{
+    max-width:100%;
+}
+
+.input-box{
+    font-size:14px;
+}
+
+.booking-right{
+    flex-direction:column;
+    gap:15px;
+}
+
+.edit-btn{
+    width:100%;
+    font-size:16px;
+}
+
+/* Payment */
+.total-text{
+    font-size:22px;
+}
+
+.total-price{
+    font-size:20px;
+}
+
+.payment-btn{
+    font-size:16px;
+    padding:14px;
+}
+
+/* Dropdown full width */
+.dropdown,
+.time-list,
+.date-picker{
+    width:100%;
+}
+
+}
+
+
+/* ====================================== */
+/* 480px - Small Mobile */
+/* ====================================== */
+@media (max-width:480px){
+
+.container h1{
+    font-size:22px;
+}
+
+.total-text{
+    font-size:20px;
+}
+
+.total-price{
+    font-size:18px;
+}
+
+.payment-btn{
+    font-size:14px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+   <!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        
+        <!-- Logo Section -->
+        <div class="logo">
+            <img src="logo image.png" alt="Luxe Salon Logo">
+            <span>Luxe Salon</span>
+        </div>
+
+        <!-- Menu Links -->
+        <ul class="nav-links">
+            <li><a href="Home.html" >Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="Membership.html">Membership</a></li>
+        </ul>
+
+        <!-- Login Button -->
+        <!-- Profile Image -->
+    <div class="profile">
+      <img src="side logo.png" alt="Profile">
+    </div>
+    </div>
+</nav><hr style="border: 0; height: 2px; background-color:  #ff3f7f;">
+<div class="container">
+    <h1>Your Booking</h1><br><br>
+
+<div class="booking-wrapper">
+
+<!-- LEFT SIDE -->
+ 
+<div class="booking-left">
+
+<div class="booking-group">
+<label>Service</label>
+<div class="input-box" onclick="toggleService()">Select</div>
+<div class="dropdown" id="serviceDropdown">
+<div onclick="selectService(this)">Haircut</div>
+<div onclick="selectService(this)">Skin Care</div>
+<div onclick="selectService(this)">Spa</div>
+<div onclick="selectService(this)">Make up</div>
+</div>
+</div>
+
+<div class="booking-group">
+<label>Stylist</label>
+<a href="select stylist.html">
+  <div class="input-box">Select Stylist</div>
+</a>
+</div>
+
+<div class="booking-group">
+<label>Date</label>
+<div class="input-box" onclick="toggleDate()">Select date</div>
+<div class="date-picker" id="datePicker">
+<input type="date" onchange="selectDate(this)">
+</div>
+</div>
+
+<div class="booking-group">
+<label>Time</label>
+<div class="input-box" onclick="toggleTime()">Select time</div>
+<div class="time-list" id="timeList">
+<div onclick="selectTime(this)">03.00 PM - 04.00 PM</div>
+<div onclick="selectTime(this)">04.00 PM - 05.00 PM</div>
+<div onclick="selectTime(this)">05.00 PM - 06.00 PM</div>
+</div>
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="booking-right">
+<button class="edit-btn">Edit</button>
+<button class="edit-btn">Edit</button>
+<button class="edit-btn">Edit</button>
+<button class="edit-btn">Edit</button>
+</div>
+
+</div>
+
+<!-- ===== PAYMENT UI FROM YOUR IMAGE ===== -->
+
+<div class="payment-section">
+
+<!-- <div class="time-title">Time</div>
+<div class="time-box" id="selectedTime">03.00 PM - 04.00 PM</div> -->
+
+<div class="total-row">
+<div class="total-text">Total</div>
+<div class="total-price">$120</div>
+</div>
+<a href="secure payment.html"><button class="payment-btn" onclick="goToPayment()">Proceed to Payment</button>
+
+</div>
+
+</div>
+
+<script>
+
+function toggleService(){
+const el = document.getElementById("serviceDropdown");
+el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function toggleDate(){
+const el = document.getElementById("datePicker");
+el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function toggleTime(){
+const el = document.getElementById("timeList");
+el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function selectService(el){
+document.querySelectorAll(".input-box")[0].innerText = el.innerText;
+document.getElementById("serviceDropdown").style.display="none";
+}
+
+function selectDate(el){
+document.querySelectorAll(".input-box")[2].innerText = el.value;
+document.getElementById("datePicker").style.display="none";
+}
+
+function selectTime(el){
+document.querySelectorAll(".input-box")[3].innerText = el.innerText;
+document.getElementById("selectedTime").innerText = el.innerText;
+document.getElementById("timeList").style.display="none";
+}
+
+/* Go to next page */
+function goToPayment(){
+window.location.href = "payment.html"; // change page name if needed
+}
+
+</script>
+
+</body>
+</html>

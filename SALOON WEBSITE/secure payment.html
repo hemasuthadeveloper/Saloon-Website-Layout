@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#5a2732;
+    color:#fff;
+}
+
+       /* STICKY NAVBAR */
+.navbar{
+    /* position: sticky; */
+    top: 0;
+    width: 100%;
+    background: #5a2732;
+    padding: 18px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.nav-container{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img{
+    width: 35px;
+}
+
+.logo span{
+    color: #ff3f7f;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* Nav Links */
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin-left: 200px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 20px;
+    position: relative;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    color: #ff3f7f;
+}
+
+.nav-links .active::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #ff3f7f;
+    bottom: -6px;
+    left: 0;
+}
+
+/* Login Button */
+.login-btn{
+    background: #ff3f7f;
+    padding: 20px 65px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover{
+    background: #e22e6f;
+}
+/* PROFILE IMAGE */
+.profile img {
+  width: 70px;
+  height: 70px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+/* ===== MAIN CONTAINER ===== */
+.container{
+width:600px;
+margin:60px auto;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+margin-bottom:50px;
+font-size:22px;
+font-weight:600;
+}
+
+/* PAYMENT METHOD */
+.section-title{
+margin-bottom:15px;
+font-size:18px;
+opacity:.9;
+}
+
+.payment-methods{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-bottom:60px;
+}
+
+.method{
+padding:14px;
+border-radius:10px;
+border:none;
+cursor:pointer;
+font-size:14px;
+text-align:left;
+}
+
+/* ACTIVE CARD BUTTON */
+.card{
+background:#7ec4c4;
+color:black;
+}
+
+/* UPI BUTTON */
+.upi{
+background:#ddd;
+color:black;
+}
+
+/* AMOUNT SUMMARY */
+.summary{
+margin-top:20px;
+/* font-size: 20px; */
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin:15px 0;
+font-size:19px;
+}
+
+.summary-row span:first-child{
+color:#ff3b7a;
+}
+
+.secure-text{
+text-align:center;
+margin-top:40px;
+font-size:18px;
+color:#ff3b7a;
+}
+
+/* PAY BUTTON */
+.pay-btn{
+display:block;
+margin:50px auto 0;
+width:300px;
+padding:20px;
+border:none;
+border-radius:8px;
+background:#ff3b7a;
+color:white;
+font-weight:600;
+cursor:pointer;
+font-size: 18px;
+}
+
+.pay-btn:hover{
+opacity:.9;
+}
+/* ============================= */
+/* 📱 TABLET (max-width: 992px) */
+/* ============================= */
+@media (max-width: 992px) {
+
+    .nav-links{
+        gap: 25px;
+        margin-left: 0;
+    }
+
+    .nav-links a{
+        font-size: 16px;
+    }
+
+    .profile img{
+        width: 55px;
+        height: 55px;
+    }
+
+    .container{
+        width: 80%;
+        margin: 40px auto;
+    }
+
+    .title{
+        font-size: 20px;
+    }
+
+    .summary-row{
+        font-size: 17px;
+    }
+
+    .pay-btn{
+        width: 250px;
+        padding: 16px;
+    }
+}
+
+
+/* ============================= */
+/* 📱 MOBILE (max-width: 600px) */
+/* ============================= */
+@media (max-width: 600px) {
+
+    .nav-container{
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav-links{
+        flex-direction: column;
+        gap: 15px;
+        margin-left: 0;
+    }
+
+    .nav-links a{
+        font-size: 15px;
+    }
+
+    .profile img{
+        width: 45px;
+        height: 45px;
+    }
+
+    .container{
+        width: 90%;
+        margin: 30px auto;
+    }
+
+    .title{
+        font-size: 18px;
+    }
+
+    .section-title{
+        font-size: 16px;
+    }
+
+    .payment-methods{
+        gap: 12px;
+    }
+
+    .method{
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    .summary-row{
+        font-size: 15px;
+    }
+
+    .secure-text{
+        font-size: 15px;
+    }
+
+    .pay-btn{
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+ <!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        
+        <!-- Logo Section -->
+        <div class="logo">
+            <img src="logo image.png" alt="Luxe Salon Logo">
+            <span>Luxe Salon</span>
+        </div>
+
+        <!-- Menu Links -->
+       <ul class="nav-links">
+            <li><a href="Home.html" >Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="Membership.html">Membership</a></li>
+        </ul>
+
+        <!-- Login Button -->
+        <!-- Profile Image -->
+    <div class="profile">
+      <img src="side logo.png" alt="Profile">
+    </div>
+    </div>
+</nav><hr style="border: 0; height: 2px; background-color:  #ff3f7f;">
+<!-- MAIN CONTENT -->
+<div class="container">
+
+<div class="title">Secure Payment</div>
+
+<!-- PAYMENT METHOD -->
+<div class="section-title">Payment Method</div>
+
+<div class="payment-methods">
+<button class="method card" onclick="goToNextPage()">Credit / Debit Card</button>
+<button class="method upi">UPI Payment</button>
+</div>
+
+<!-- AMOUNT SUMMARY -->
+<div class="section-title">Amount Summary</div>
+
+<div class="summary">
+<div class="summary-row">
+<span>Subtotal</span>
+<span>$120</span>
+</div>
+
+<div class="summary-row">
+<span>Taxes</span>
+<span>$10</span>
+</div>
+
+<div class="summary-row">
+<span>Total</span>
+<span>$130</span>
+</div>
+</div>
+
+<div class="secure-text">Secure payment powered by Stripe</div>
+
+<button class="pay-btn" onclick="confirmBooking()">Pay & Confirm Booking</button>
+</div>
+
+<script>
+function confirmBooking() {
+    alert("Payment Successful! Booking Confirmed ✅");
+    window.location.href = "appointmetn book.html";   
+}
+function goToNextPage() {
+    window.location.href = "checkout.html";
+}
+</script>
+
+
+</body>
+</html>

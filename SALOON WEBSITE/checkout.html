@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <!-- icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#5a2732;
+    color:#fff;
+}
+
+       /* STICKY NAVBAR */
+.navbar{
+    /* position: sticky; */
+    top: 0;
+    width: 100%;
+    background: #5a2732;
+    padding: 18px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.nav-container{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img{
+    width: 35px;
+}
+
+.logo span{
+    color: #ff3f7f;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* Nav Links */
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin-left: 200px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 20px;
+    position: relative;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    color: #ff3f7f;
+}
+
+.nav-links .active::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #ff3f7f;
+    bottom: -6px;
+    left: 0;
+}
+
+/* Login Button */
+.login-btn{
+    background: #ff3f7f;
+    padding: 20px 65px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover{
+    background: #e22e6f;
+}
+/* PROFILE IMAGE */
+.profile img {
+  width: 70px;
+  height: 70px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+/* ===== PAGE ===== */
+.container{
+padding:30px 60px;
+}
+
+h2{
+margin-bottom:30px;
+}
+
+/* ===== MEMBERSHIP ===== */
+.membership{
+display:flex;
+/* justify-content:space-between; */
+align-items:center;
+margin-bottom:50px;
+}
+
+.section-title{
+font-size:18px;
+margin-bottom:8px;
+}
+
+.membership p{
+color:#ff3b7a;
+font-size:12px;
+}
+
+.gold-card{
+width:320px;
+height:171px;
+border-radius:12px;
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+object-fit: cover;
+margin-left: 200px;
+}
+
+/* ===== PAYMENT SECTION ===== */
+.payment-wrapper{
+margin-top:20px;
+width:420px;
+}
+
+/* CREDIT BAR */
+.card-select{
+background:#e5e5e5;
+color:black;
+padding:14px;
+border-radius:20px;
+cursor:pointer;
+margin:10px 0;
+width: 800px;
+margin-left: 40px;
+}
+
+/* CARD DETAILS BOX */
+.card-box{
+background:#ececec;
+padding:20px;
+border-radius:14px;
+box-shadow:0 6px 0 rgba(0,0,0,.4);
+margin-left: 40px;
+width: 700px;
+}
+
+.card-header{
+color:black;
+font-size:14px;
+margin-bottom:10px;
+}
+
+/* INPUTS */
+.card-input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-bottom:10px;
+background:#ddd;
+}
+
+/* EXPIRY + CVV */
+.card-row{
+display:flex;
+gap:12px;
+}
+
+.card-row input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#ddd;
+}
+
+/* UPI BAR */
+.upi-select{
+background:#7ec4c4;
+color:black;
+padding:14px;
+border-radius:20px;
+margin-top:12px;
+cursor:pointer;
+margin-left: 40px;
+width: 800px;
+}
+
+
+/* TEXT */
+.secure-text{
+color:#ff3b7a;
+font-size:15px;
+text-align: center;
+}
+
+/* PAY BUTTON */
+.pay-btn{
+width:500px;
+padding:14px;
+background:#ff3b7a;
+border:none;
+border-radius:8px;
+color:white;
+font-weight:600;
+cursor:pointer;
+margin-left: 140px;
+}
+
+.pay-btn:hover{
+opacity:.9;
+}
+/* ===== MODAL ===== */
+/* ===== SUCCESS POPUP (FIGMA EXACT STYLE) ===== */
+
+.success-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  visibility:hidden;
+  opacity:0;
+  transition:0.3s ease;
+  z-index:9999;
+}
+
+.success-overlay.active{
+  visibility:visible;
+  opacity:1;
+}
+
+.success-card{
+  width:750px;
+  height: 272px;
+  background:#5a2732;
+  padding:50px 60px;
+  border-radius:20px;
+  /* box-shadow: 0 0 35px #ff3f7f; */
+  position:relative;
+  margin-top: -200px;
+}
+
+.success-card h1{
+  text-align:center;
+  font-size:38px;
+  font-weight:600;
+  margin-bottom:15px;
+}
+
+.sub-text{
+  text-align:center;
+  color:#f2d9df;
+  font-size:16px;
+  margin-bottom:40px;
+}
+
+.divider-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:30px;
+}
+
+.line{
+  width:45%;
+  height:2px;
+  background:#c97b8e;
+}
+
+.details-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.detail-box span{
+  color:#ff3f7f;
+  font-size:15px;
+  display:block;
+  margin-bottom:8px;
+}
+
+.detail-box h4{
+  font-size:18px;
+  font-weight:500;
+}
+
+.home-button{
+  background:#ff3f7f;
+  border:none;
+  padding:16px 40px;
+  border-radius:15px;
+  color:white;
+  font-weight:600;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.home-button:hover{
+  background:#e22e6f;
+}
+/* ================================= */
+/* 📱 TABLET VIEW (max-width: 992px) */
+/* ================================= */
+@media (max-width: 992px){
+
+  .container{
+    padding:30px;
+  }
+
+  .membership{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+  }
+
+  .gold-card{
+    margin-left:0;
+    width:280px;
+    height:auto;
+  }
+
+  .payment-wrapper{
+    width:100%;
+  }
+
+  .card-select,
+  .upi-select{
+    width:100%;
+    margin-left:0;
+  }
+
+  .card-box{
+    width:100%;
+    margin-left:0;
+  }
+
+  .pay-btn{
+    width:100%;
+    margin-left:0;
+  }
+
+  .success-card{
+    width:90%;
+    height:auto;
+    padding:40px;
+    margin-top:0;
+  }
+
+  .details-row{
+    flex-direction:column;
+    gap:20px;
+  }
+}
+
+
+/* ================================ */
+/* 📱 MOBILE VIEW (max-width: 600px) */
+/* ================================ */
+@media (max-width: 600px){
+
+  /* NAVBAR STACK */
+  .nav-container{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+  }
+
+  .nav-links{
+    flex-direction:column;
+    gap:12px;
+    margin-left:0;
+  }
+
+  .nav-links a{
+    font-size:16px;
+  }
+
+  .profile img{
+    width:50px;
+    height:50px;
+  }
+
+  /* PAGE */
+  .container{
+    padding:20px;
+  }
+
+  h2{
+    font-size:20px;
+  }
+
+  .section-title{
+    font-size:16px;
+  }
+
+  .membership h4{
+    font-size:16px;
+  }
+
+  .membership p{
+    font-size:12px;
+  }
+
+  .gold-card{
+    width:100%;
+  }
+
+  /* CARD SECTION */
+  .card-row{
+    flex-direction:column;
+  }
+
+  .card-row input{
+    width:100%;
+  }
+
+  .card-input{
+    font-size:14px;
+  }
+
+  .pay-btn{
+    font-size:16px;
+    padding:12px;
+  }
+
+  /* SUCCESS MODAL */
+  .success-card h1{
+    font-size:24px;
+  }
+
+  .sub-text{
+    font-size:14px;
+  }
+
+  .detail-box h4{
+    font-size:16px;
+  }
+
+  .home-button{
+    width:100%;
+    padding:12px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        
+        <!-- Logo Section -->
+        <div class="logo">
+            <img src="logo image.png" alt="Luxe Salon Logo">
+            <span>Luxe Salon</span>
+        </div>
+
+        <!-- Menu Links -->
+        <ul class="nav-links">
+            <li><a href="#" >Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Membership</a></li>
+        </ul>
+
+        <!-- Login Button -->
+        <!-- Profile Image -->
+    <div class="profile">
+      <img src="side logo.png" alt="Profile">
+    </div>
+    </div>
+</nav><hr style="border: 0; height: 2px; background-color:  #ff3f7f;">
+<!-- MAIN -->
+
+<div class="container">
+
+<h2>Checkout</h2>
+
+<!-- MEMBERSHIP -->
+
+<div class="membership">
+
+<div>
+<div class="section-title">Membership Plan</div>
+<h4>Gold Membership</h4>
+<p>Enjoy exclusive benefits and discounts on all services.</p>
+</div>
+
+<img src="card.png"
+class="gold-card">
+
+</div>
+
+<!-- PAYMENT METHOD -->
+
+<div class="payment-wrapper">
+
+<div class="section-title">Payment Method</div>
+
+<!-- CREDIT / DEBIT -->
+
+<div class="card-select">Credit / Debit Card</div>
+
+<!-- CARD DETAILS -->
+
+<div class="card-box">
+
+<div class="card-header">💳 Credit / Debit Card</div>
+
+<input type="text" placeholder="1234 5678 9874 5263" class="card-input">
+
+<input type="text" placeholder="John Doe" class="card-input">
+
+<div class="card-row">
+<input type="text" placeholder="12/27">
+<input type="text" placeholder="1234">
+</div>
+
+</div>
+
+<!-- UPI -->
+
+<div class="upi-select">UPI Payment</div>
+
+<p class="secure-text">Secure payment. Your data is protected.</p><br><br>
+
+<button class="pay-btn" onclick="activateMembership()">
+Pay & Activate Membership
+</button>
+
+</div>
+
+</div>
+<!-- MEMBERSHIP SUCCESS MODAL -->
+<!-- MEMBERSHIP SUCCESS MODAL -->
+<div class="success-overlay" id="successModal">
+  <div class="success-card">
+    
+    <h1>Membership Activated</h1>
+    <p class="sub-text">
+      Your membership is now active and ready to use. Enjoy the benefits!
+    </p>
+
+    <div class="divider-row">
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+
+    <div class="details-row">
+      <div class="detail-box">
+        <span>Membership ID</span>
+        <h4>#1234567890</h4>
+      </div>
+
+      <div class="detail-box">
+        <span>Valid Until</span>
+        <h4>December 31, 2024</h4>
+      </div>
+
+      <button class="home-button" onclick="goHome()">Go to Home</button>
+    </div>
+
+  </div>
+</div>
+<script>
+function activateMembership(){
+alert("Membership Activated Successfully ✅");
+}
+function activateMembership(){
+  document.getElementById("successModal").classList.add("active");
+}
+
+function goHome(){
+  window.location.href = "Home.html"; 
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Stylist - Luxe Salon</title>
+<title>Luxe Salon Booking</title>
+  <!-- icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#5a2732;
+    color:#fff;
+}
+
+       /* STICKY NAVBAR */
+.navbar{
+    /* position: sticky; */
+    top: 0;
+    width: 100%;
+    background: #5a2732;
+    padding: 18px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.nav-container{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img{
+    width: 35px;
+}
+
+.logo span{
+    color: #ff3f7f;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* Nav Links */
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin-left: 200px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 20px;
+    position: relative;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    color: #ff3f7f;
+}
+
+.nav-links .active::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #ff3f7f;
+    bottom: -6px;
+    left: 0;
+}
+
+/* Login Button */
+.login-btn{
+    background: #ff3f7f;
+    padding: 20px 65px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover{
+    background: #e22e6f;
+}
+/* PROFILE IMAGE */
+.profile img {
+  width: 70px;
+  height: 70px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+/* MAIN SECTION */
+.container{
+    width:75%;
+    margin:40px auto;
+}
+
+h2{
+    margin-bottom:5px;
+}
+
+.sub-text{
+    color:#ff2e6a;
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+/* STYLIST CARD */
+.card{
+    background:#e5e5e5;
+    color:#000;
+    border-radius:6px;
+    padding:20px;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.card-info h4{
+    margin-bottom:5px;
+}
+
+.speciality{
+    color:#ff2e6a;
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.select-btn{
+    background:#5a2430;
+    color:#fff;
+    border:none;
+    padding:6px 14px;
+    font-size:12px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.select-btn:hover{
+    background:#3d1820;
+}
+
+.card img{
+    width:277px;
+    height:165px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+/* CONTINUE BUTTON */
+.continue{
+    text-align:right;
+}
+
+.continue button{
+    background:#ff2e6a;
+    border:none;
+    color:#fff;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.continue button:hover{
+    background:#d61c56;
+}
+/* ================================= */
+/* 📱 TABLET VIEW (max-width: 992px) */
+/* ================================= */
+@media (max-width: 992px){
+
+  .nav-links{
+    gap:25px;
+    margin-left:0;
+  }
+
+  .nav-links a{
+    font-size:16px;
+  }
+
+  .profile img{
+    width:55px;
+    height:55px;
+  }
+
+  .container{
+    width:90%;
+  }
+
+  .card{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+
+  .card img{
+    width:100%;
+    height:auto;
+  }
+
+  .continue{
+    text-align:center;
+  }
+}
+
+
+/* ================================= */
+/* 📱 MOBILE VIEW (max-width: 600px) */
+/* ================================= */
+@media (max-width: 600px){
+
+  /* NAVBAR STACK */
+  .nav-container{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+  }
+
+  .nav-links{
+    flex-direction:column;
+    gap:12px;
+    margin-left:0;
+  }
+
+  .nav-links a{
+    font-size:15px;
+  }
+
+  .profile img{
+    width:45px;
+    height:45px;
+  }
+
+  /* MAIN SECTION */
+  .container{
+    width:95%;
+    margin:30px auto;
+  }
+
+  h2{
+    font-size:20px;
+  }
+
+  .sub-text{
+    font-size:13px;
+  }
+
+  /* STYLIST CARD STACK */
+  .card{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .card-info{
+    width:100%;
+  }
+
+  .card img{
+    width:100%;
+    height:auto;
+  }
+
+  .select-btn{
+    margin-top:8px;
+  }
+
+  .continue{
+    text-align:center;
+  }
+
+  .continue button{
+    width:100%;
+    padding:12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        
+        <!-- Logo Section -->
+        <div class="logo">
+            <img src="logo image.png" alt="Luxe Salon Logo">
+            <span>Luxe Salon</span>
+        </div>
+
+        <!-- Menu Links -->
+        <ul class="nav-links">
+            <li><a href="Home.html" >Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="Membership.html">Membership</a></li>
+        </ul>
+
+        <!-- Login Button -->
+        <!-- Profile Image -->
+    <div class="profile">
+      <img src="side logo.png" alt="Profile">
+    </div>
+    </div>
+</nav><hr style="border: 0; height: 2px; background-color:  #ff3f7f;">
+
+<!-- MAIN CONTENT -->
+<div class="container">
+    <h2>Select a Stylist</h2>
+    <div class="sub-text">Choose a stylist that best fits your needs and preferences</div>
+
+    <!-- Stylist 1 -->
+    <div class="card">
+        <div class="card-info">
+            <h4>Ava Harper</h4>
+            <div class="speciality">Specialty: Hair Coloring</div>
+            <button class="select-btn">Select</button>
+        </div>
+        <img src="model 1.png" alt="">
+    </div>
+
+    <!-- Stylist 2 -->
+    <div class="card">
+        <div class="card-info">
+            <h4>Ethan Bennett</h4>
+            <div class="speciality">Specialty: Hair Cutting</div>
+            <button class="select-btn">Select</button>
+        </div>
+        <img src="model 2.png" alt="">
+    </div>
+
+    <!-- Stylist 3 -->
+    <div class="card">
+        <div class="card-info">
+            <h4>Olivia Carter</h4>
+            <div class="speciality">Specialty: Hair Styling</div>
+            <button class="select-btn">Select</button>
+        </div>
+        <img src="model 3.png">
+    </div>
+
+    <!-- Continue Button -->
+    <div class="continue">
+        <button onclick="goNext()">Continue with Selected Stylist</button>
+    </div>
+</div>
+
+<script>
+function goNext(){
+    window.location.href = "booking.html"; 
+}
+</script>
+
+</body>
+</html>

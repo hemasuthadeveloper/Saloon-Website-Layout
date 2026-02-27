@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Salon Checkout</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#5a2633;
+color:white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+border:2px solid #ff3b7a;
+border-radius:12px;
+margin:20px;
+}
+
+.logo{
+color:#ff3b7a;
+font-weight:600;
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+}
+
+.profile{
+width:40px;
+height:40px;
+border-radius:50%;
+background:url("https://i.pravatar.cc/40") center/cover;
+}
+
+/* ===== PAGE ===== */
+.container{
+padding:30px 60px;
+}
+
+h2{
+margin-bottom:30px;
+}
+
+/* ===== MEMBERSHIP ===== */
+.membership{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:50px;
+}
+
+.section-title{
+font-size:14px;
+margin-bottom:8px;
+}
+
+.membership p{
+color:#ff3b7a;
+font-size:12px;
+}
+
+.gold-card{
+width:220px;
+border-radius:12px;
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+/* ===== PAYMENT SECTION ===== */
+.payment-wrapper{
+margin-top:20px;
+width:420px;
+}
+
+/* CREDIT BAR */
+.card-select{
+background:#e5e5e5;
+color:black;
+padding:14px;
+border-radius:20px;
+cursor:pointer;
+margin:10px 0;
+}
+
+/* CARD DETAILS BOX */
+.card-box{
+background:#ececec;
+padding:20px;
+border-radius:14px;
+box-shadow:0 6px 0 rgba(0,0,0,.4);
+}
+
+.card-header{
+color:black;
+font-size:14px;
+margin-bottom:10px;
+}
+
+/* INPUTS */
+.card-input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-bottom:10px;
+background:#ddd;
+}
+
+/* EXPIRY + CVV */
+.card-row{
+display:flex;
+gap:12px;
+}
+
+.card-row input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#ddd;
+}
+
+/* UPI BAR */
+.upi-select{
+background:#7ec4c4;
+color:black;
+padding:14px;
+border-radius:20px;
+margin-top:12px;
+cursor:pointer;
+}
+
+/* TEXT */
+.secure-text{
+color:#ff3b7a;
+font-size:12px;
+margin:12px 0;
+}
+
+/* PAY BUTTON */
+.pay-btn{
+width:300px;
+padding:14px;
+background:#ff3b7a;
+border:none;
+border-radius:8px;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.pay-btn:hover{
+opacity:.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<div class="logo">Luxe Salon</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Services</a>
+<a href="#">Membership</a>
+<div class="profile"></div>
+</div>
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<h2>Checkout</h2>
+
+<!-- MEMBERSHIP -->
+
+<div class="membership">
+
+<div>
+<div class="section-title">Membership Plan</div>
+<h4>Gold Membership</h4>
+<p>Enjoy exclusive benefits and discounts on all services.</p>
+</div>
+
+<img src="https://images.unsplash.com/photo-1605902711622-cfb43c4437d1?q=80&w=600"
+class="gold-card">
+
+</div>
+
+<!-- PAYMENT METHOD -->
+
+<div class="payment-wrapper">
+
+<div class="section-title">Payment Method</div>
+
+<!-- CREDIT / DEBIT -->
+
+<div class="card-select">Credit / Debit Card</div>
+
+<!-- CARD DETAILS -->
+
+<div class="card-box">
+
+<div class="card-header">💳 Credit / Debit Card</div>
+
+<input type="text" placeholder="1234 5678 9874 5263" class="card-input">
+
+<input type="text" placeholder="John Doe" class="card-input">
+
+<div class="card-row">
+<input type="text" placeholder="12/27">
+<input type="text" placeholder="1234">
+</div>
+
+</div>
+
+<!-- UPI -->
+
+<div class="upi-select">UPI Payment</div>
+
+<p class="secure-text">Secure payment. Your data is protected.</p>
+
+<button class="pay-btn" onclick="activateMembership()">
+Pay & Activate Membership
+</button>
+
+</div>
+
+</div>
+
+<script>
+function activateMembership(){
+alert("Membership Activated Successfully ✅");
+}
+</script>
+
+</body>
+</html>
